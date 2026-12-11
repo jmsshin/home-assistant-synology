@@ -19,6 +19,17 @@ The Raspberry Pi running MagicMirror also receives Bluetooth LE advertisements f
 
 - Historical CSV exports can be aggregated into hourly minimum, mean, and maximum values and imported through the Recorder statistics API. Skip hours already recorded by Home Assistant. A Statistics Graph can display the imported history, and removing fixed temperature bounds lets the axis adapt as the time window changes.
 
+## Siri and HomeKit
+
+HA's HomeKit Bridge (Include mode, only the room temperature sensor) lets Siri read the room temperature after pairing in Apple Home. It runs inside the HA container and is LAN-only; remote Siri needs a home hub. The bridge may complain about an "uncertified accessory" during pairing, and pairing can briefly appear to time out; it is expected for non-certified bridges.
+
+## One-tap dashboard shortcut
+
+An iOS Shortcut using Home Assistant > Open Page can open a specific dashboard view from the Home Screen. If the app loops on connection or location prompts, grant Location "While Using the App" rather than "Allow Once". The Overview uses a large markdown card for temperature and humidity so the key numbers are readable at a glance.
+
+## Smart plug scheduling (Tapo P110M)
+
+Tapo P110M plugs are added through the TP-Link Smart Home integration. Newer firmware uses TPAP encryption; update the firmware and toggle Third-Party Compatibility in the Tapo app so HA can connect. If broadcast discovery from a host-network container does not find the plug, add it by IP. Credentials are entered in the HA UI and never stored in Git. One automation turns the plugs on at 07:00 and off at 23:00 local time, with a startup catch-up that sets the state to match the time of day. The plugs expose switch and energy-monitoring entities. Reserve the plugs' addresses in DHCP.
 ## Backlog
 
 - **Garage door integration — deferred.** Revisit once the opener model is available. No controller has been selected and no garage automation has been configured.
